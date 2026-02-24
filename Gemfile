@@ -49,6 +49,5 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "dotenv-rails"
-
-  gem "bcrypt", "~> 3.1", ">= 3.1.12"
+  gem "bcrypt", "~> 3.1.21"
 end
