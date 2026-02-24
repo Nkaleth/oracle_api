@@ -1,5 +1,5 @@
 class Conversation < ApplicationRecord
   belongs_to :user
-  has_many :messages
-  has_many :contexts
+  has_many :messages, dependent: :destroy
+  has_many :contexts, dependent: :destroy
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_23_183130) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_24_022248) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_23_183130) do
     t.index ["conversation_id"], name: "index_messages_on_conversation_id"
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "ip_address"
+    t.datetime "updated_at", null: false
+    t.string "user_agent"
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
   create_table "snippets", force: :cascade do |t|
     t.text "code", null: false
     t.datetime "created_at", null: false
@@ -60,17 +69,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_23_183130) do
 
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "email", null: false
+    t.string "email_address", null: false
     t.string "first_name"
     t.string "last_name"
     t.string "password_digest", null: false
     t.datetime "updated_at", null: false
-    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
   add_foreign_key "contexts", "conversations"
   add_foreign_key "conversations", "users"
   add_foreign_key "feedbacks", "messages"
   add_foreign_key "messages", "conversations"
+  add_foreign_key "sessions", "users"
   add_foreign_key "snippets", "messages"
 end
