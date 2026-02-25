@@ -5,5 +5,5 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
-  validates :email_address, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }, format: { with: ConstantData::VALID_EMAIL_REGEX }, if: :method_name?
+  validates :email_address, presence: true, uniqueness: { case_sensitive: false }, length: { maximum: 50 }, format: { with: URI::MailTo::EMAIL_REGEXP }
 end
