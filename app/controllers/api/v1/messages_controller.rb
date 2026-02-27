@@ -1,0 +1,60 @@
+module Api
+  module V1
+    class MessagesController < BaseController
+      before_action :set_conversation
+      before_action :set_message, only: %i[ show update destroy ]
+
+      # GET /api/v1/conversations/:conversation_id/messages
+      def index
+        @messages = @conversation.messages.order(:created_at)
+
+        render json: @messages
+      end
+
+      # GET /api/v1/conversations/:conversation_id/messages
+      def show
+        render json: @message
+      end
+
+      # POST /api/v1/conversations/:conversation_id/messages/:message_id
+      def create
+        @message = @conversation.messages.build(message_params)
+
+        if @message.save
+          render json: @message, status: :created
+        else
+          render json: @message.errors, status: :unprocessable_content
+        end
+      end
+
+      # PATCH/PUT /api/v1/messages/1
+      def update
+        if @message.update(message_params)
+          render json: @message
+        else
+          render json: @message.errors, status: :unprocessable_content
+        end
+      end
+
+      # DELETE /api/v1/messages/1
+      def destroy
+        @message.destroy!
+      end
+
+      private
+        # Use callbacks to share common setup or constraints between actions.
+        def set_conversation
+          @conversation = Current.user.conversations.find(params.expect(:conversation_id))
+        end
+
+        def set_message
+          @message = @conversation.messages.find(params.expect(:id))
+        end
+
+        # Only allow a list of trusted parameters through.
+        def message_params
+          params.expect(message: [ :role, :content ])
+        end
+    end
+  end
+end
