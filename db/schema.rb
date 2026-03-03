@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_24_022248) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_02_195147) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,9 +25,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_24_022248) do
 
   create_table "conversations", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.bigint "system_prompt_id", null: false
     t.string "title"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.index ["system_prompt_id"], name: "index_conversations_on_system_prompt_id"
     t.index ["user_id"], name: "index_conversations_on_user_id"
   end
 
@@ -67,6 +69,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_24_022248) do
     t.index ["message_id"], name: "index_snippets_on_message_id"
   end
 
+  create_table "system_prompts", force: :cascade do |t|
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_system_prompts_on_slug", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email_address", null: false
@@ -78,6 +90,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_24_022248) do
   end
 
   add_foreign_key "contexts", "conversations"
+  add_foreign_key "conversations", "system_prompts"
   add_foreign_key "conversations", "users"
   add_foreign_key "feedbacks", "messages"
   add_foreign_key "messages", "conversations"
