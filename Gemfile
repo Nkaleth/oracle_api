@@ -34,6 +34,8 @@ gem "image_processing", "~> 1.2"
 
 gem "faraday", "~> 2.14", ">= 2.14.1"
 
+gem "sidekiq", "~> 8.1", ">= 8.1.1"
+
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 

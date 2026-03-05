@@ -1,3 +1,5 @@
+require "sidekiq/web"
+
 Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
@@ -18,6 +20,7 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  mount Sidekiq::Web => "/sidekiq"
   # Defines the root path route ("/")
   # root "posts#index"
 end
