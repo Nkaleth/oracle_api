@@ -21,6 +21,7 @@ module Api
         @message = @conversation.messages.build(message_params)
 
         if @message.save
+          AiChatJob.perform_later(@conversation.id)
           render json: @message, status: :created
         else
           render json: @message.errors, status: :unprocessable_content
