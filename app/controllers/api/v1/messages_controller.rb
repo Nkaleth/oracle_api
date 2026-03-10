@@ -18,13 +18,16 @@ module Api
 
       # POST /api/v1/conversations/:conversation_id/messages/:message_id
       def create
-        @message = @conversation.messages.build(message_params)
+        idempotency_key = params[:client_id]
 
-        if @message.save
+        is_new_request = Kredis.unique_key("idempotency:#{idempotency_key}", expires_in: 1.minute).reserve
+
+        if is_new_request
+          @message = @conversation.messages.create!(message_params)
           AiChatJob.perform_later(@conversation.id)
           render json: @message, status: :created
         else
-          render json: @message.errors, status: :unprocessable_content
+          render json: { status: "already_processing" }, status: :accepted
         end
       end
 

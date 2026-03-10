@@ -38,6 +38,8 @@ gem "sidekiq", "~> 8.1", ">= 8.1.1"
 
 gem "jwt", "~> 3.1", ">= 3.1.2"
 
+gem "kredis", "~> 1.8"
+
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 
