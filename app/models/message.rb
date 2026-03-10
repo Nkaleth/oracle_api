@@ -6,4 +6,20 @@ class Message < ApplicationRecord
   enum :role, { system: "system", user: "user", assistant: "assistant" }
   validates :role, presence: true
   validates :content, presence: true
+
+  after_create_commit :broadcast_to_conversation
+
+  private
+
+  def broadcast_to_conversation
+    ActionCable.server.broadcast(
+      "conversation_#{conversation_id}",
+      {
+        id: id,
+        content: content,
+        role: role,
+        created_at: created_at
+      }
+    )
+  end
 end

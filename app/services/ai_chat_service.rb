@@ -1,35 +1,39 @@
 class AiChatService
+  class ApiError < StandardError; end
+
   def initialize(conversation)
     @conversation = conversation
     @client = Ollama::Client.new
   end
 
   def call
-    payload = []
+    payload = build_payload
 
-    payload << {
-      role: "system", content: @conversation.system_prompt.content
-    }
-
-
-    @conversation.messages.each do |msg|
-      payload << {
-        role: msg.role, content: msg.content
-      }
+    begin
+      api_response = @client.chat(payload)
+      raise ApiError, "Ollama no respondió correctamente" unless api_response["message"]
+    rescue => e
+      Rails.logger.error "Error en AiChatService: #{e.message}"
+      raise ApiError, e.message
     end
-
-    api_response = @client.chat(payload)
 
     assistant_message = api_response["message"]
 
-    role = assistant_message["role"]
-    content = assistant_message["content"]
-
     @conversation.messages.create!(
-      role: role,
-      content: content
+      role: assistant_message["role"],
+      content: assistant_message["content"]
     )
+  end
 
-    content
+  private
+
+  def build_payload
+    payload = [ { role: "system", content: @conversation.system_prompt.content } ]
+
+    @conversation.messages.order(:created_at).each do |msg|
+      payload << { role: msg.role, content: msg.content }
+    end
+
+    payload
   end
 end
