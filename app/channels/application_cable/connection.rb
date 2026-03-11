@@ -11,7 +11,7 @@ module ApplicationCable
         token = request.params[:token]
 
         begin
-          decoded_token = JWT.decode(token, Rails.application.credentials.jwt_secret_key, true, { algorithm: "HS256" })
+          decoded_token = JwtService.new(token).decode
           payload = decoded_token.first
 
           self.current_user = User.find(payload["user_id"])

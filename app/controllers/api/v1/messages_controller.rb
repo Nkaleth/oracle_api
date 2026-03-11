@@ -20,9 +20,9 @@ module Api
       def create
         idempotency_key = params[:client_id]
 
-        is_new_request = Kredis.unique_key("idempotency:#{idempotency_key}", expires_in: 1.minute).reserve
+        request_count = Kredis.counter("idempotency:#{idempotency_key}", expires_in: 24.hours).increment
 
-        if is_new_request
+        if request_count == 1
           @message = @conversation.messages.create!(message_params)
           AiChatJob.perform_later(@conversation.id)
           render json: @message, status: :created

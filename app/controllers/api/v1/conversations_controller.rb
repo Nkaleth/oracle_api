@@ -17,13 +17,23 @@ module Api
 
       # POST /api/v1/conversations
       def create
-        @conversation = Current.user.conversations.build(conversation_params)
+        ActiveRecord::Base.transaction do
+          @conversation = Current.user.conversations.new(conversation_params)
+          @conversation.title = params[:message_content].to_s.truncate(30)
 
-        if @conversation.save
-          render json: @conversation, status: :created, location: @conversation
-        else
-          render json: @conversation.errors, status: :unprocessable_content
+          prompt = SystemPrompt.find(params[:system_prompt_id])
+          @conversation.system_prompt = prompt
+          @conversation.save!
+
+          @conversation.messages.create!(
+            role: "user",
+            content: params[:message_content]
+          )
         end
+
+        render json: @conversation, status: :created
+      rescue ActiveRecord::RecordInvalid => e
+        render json: { errors: e.message }, status: :unprocessable_entity
       end
 
       # PATCH/PUT /api/v1/conversations/1
@@ -48,7 +58,7 @@ module Api
 
         # Only allow a list of trusted parameters through.
         def conversation_params
-          params.expect(conversation: [ :title ])
+          params.expect(conversation: [ :system_prompt_id, :message_content ])
         end
     end
   end

@@ -1,0 +1,38 @@
+meta {
+  name: Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "user": {
+      "email_address": "test@example.com",
+      "password": "password123"
+    }
+  }
+}
+
+script:post-response {
+  const data = res.getBody();
+  
+  const token = data.token || data.bearer;
+  
+  if (token) {
+    bru.setEnvVar("jwt_token", token);
+    console.log("✅ JWT capturado y guardado en {{jwt_token}}");
+  } else {
+    console.error("❌ No se encontró el token en la respuesta");
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
