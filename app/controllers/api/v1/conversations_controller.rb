@@ -18,19 +18,23 @@ module Api
       # POST /api/v1/conversations
       def create
         ActiveRecord::Base.transaction do
-          @conversation = Current.user.conversations.new(conversation_params)
-          @conversation.title = params[:message_content].to_s.truncate(30)
-
-          prompt = SystemPrompt.find(params[:system_prompt_id])
-          @conversation.system_prompt = prompt
+          @conversation = Current.user.conversations.new(
+            system_prompt_id: conversation_params[:system_prompt_id],
+            title: conversation_params[:content].to_s.truncate(30)
+            )
           @conversation.save!
 
           @conversation.messages.create!(
+            role: "system",
+            content: @conversation.system_prompt.content
+          )
+
+          @conversation.messages.create!(
             role: "user",
-            content: params[:message_content]
+            content: conversation_params[:content]
           )
         end
-
+        AiChatJob.perform_later(@conversation.id)
         render json: @conversation, status: :created
       rescue ActiveRecord::RecordInvalid => e
         render json: { errors: e.message }, status: :unprocessable_entity
@@ -58,7 +62,7 @@ module Api
 
         # Only allow a list of trusted parameters through.
         def conversation_params
-          params.expect(conversation: [ :system_prompt_id, :message_content ])
+          params.expect(conversation: [ :system_prompt_id, :content ])
         end
     end
   end

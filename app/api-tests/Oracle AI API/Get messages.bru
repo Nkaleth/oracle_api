@@ -1,0 +1,20 @@
+meta {
+  name: Get messages
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/conversations/4/messages
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NzM1MjM1MjN9.sQZV7A2i_Q_RocxHMlSo5aR3DJwWad2ISBjofuVEap0
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

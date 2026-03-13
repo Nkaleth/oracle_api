@@ -40,6 +40,8 @@ gem "jwt", "~> 3.1", ">= 3.1.2"
 
 gem "kredis", "~> 1.8"
 
+gem "active_model_serializers", "~> 0.10.16"
+
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 

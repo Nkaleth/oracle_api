@@ -1,0 +1,30 @@
+meta {
+  name: Send a new message
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/conversations/4/messages
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NzMzNjQ1ODl9.mGgkbhV4iTUSGOCtHZwy6bvhfuBIcUFhpwNVwyoJr2E
+  Idempotency-Key: 550e8400-e29b-41d4-a7164
+}
+
+body:json {
+  {
+    "message" : {
+       "content": "Okay, pero solo usaré Ruby on Rails para construir APIS, el front-end será con frameworks como NExt.js",
+       "role": "user" 
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

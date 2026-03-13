@@ -18,7 +18,8 @@ module Api
 
       # POST /api/v1/conversations/:conversation_id/messages/:message_id
       def create
-        idempotency_key = params[:client_id]
+        # idempotency_key = params[:client_id]
+        idempotency_key = request.headers["Idempotency-Key"]
 
         request_count = Kredis.counter("idempotency:#{idempotency_key}", expires_in: 24.hours).increment
 

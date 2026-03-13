@@ -1,7 +1,7 @@
 module Ollama
  class Client
     def initialize
-      @conn = Faraday.new(url = LOCAL_OLLAMA_BASE_URL) do |f|
+      @conn = Faraday.new(url = ENV["LOCAL_OLLAMA_BASE_URL"]) do |f|
         f.request :json
         f.response :json
       end
