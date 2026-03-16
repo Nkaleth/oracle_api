@@ -6,9 +6,12 @@ module Api
 
       # GET /api/v1/conversations/:conversation_id/messages
       def index
-        @messages = @conversation.messages.order(:created_at)
+        @messages = @conversation.messages
+                                 .includes(:snippets, :feedback)
+                                 .order(created_at: :asc)
 
-        render json: @messages
+
+        render json: @messages, each_serializer: MessageSerializer
       end
 
       # GET /api/v1/conversations/:conversation_id/messages
