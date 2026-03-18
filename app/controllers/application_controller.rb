@@ -1,3 +1,4 @@
 class ApplicationController < ActionController::API
-  include Authentication
+  # include Authentication
+  include Pagy::Method
 end

@@ -42,6 +42,8 @@ gem "kredis", "~> 1.8"
 
 gem "active_model_serializers", "~> 0.10.16"
 
+gem "pagy", "~> 43.4"
+
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 # gem "rack-cors"
 
