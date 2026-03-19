@@ -10,8 +10,8 @@ module Api
                                  .includes(:snippets, :feedback)
                                  .order(created_at: :asc)
 
-        @pagy, @data_messages = pagy(@messages, items: 1) ## Correct his line to obtain de desired quantity of items
-        render json: @data_messages, each_serializer: MessageSerializer
+        # @pagy, @data_messages = pagy(@messages) ## Correct his line to obtain de desired quantity of items
+        render json: @messages, each_serializer: MessageSerializer
       end
 
       # GET /api/v1/conversations/:conversation_id/messages
