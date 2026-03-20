@@ -11,11 +11,12 @@ module ApplicationCable
         token = request.params[:token]
 
         begin
-          decoded_token = JwtService.new(token).decode
-          payload = decoded_token.first
+          decoded_token = JwtService.decode(token)
+          payload = decoded_token
 
           self.current_user = User.find(payload["user_id"])
-        rescue
+        rescue => e
+          puts "DEBUG: Error en la conexión del cable: #{e.message}"
           nil
         end
       end

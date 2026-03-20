@@ -9,6 +9,8 @@ class Message < ApplicationRecord
 
   after_create_commit :broadcast_to_conversation
 
+  attr_accessor :client_id
+
   private
 
   def broadcast_to_conversation
@@ -16,6 +18,7 @@ class Message < ApplicationRecord
       "conversation_#{conversation_id}",
       {
         id: id,
+        client_id: client_id,
         content: content,
         role: role,
         created_at: created_at

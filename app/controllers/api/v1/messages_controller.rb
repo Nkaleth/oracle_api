@@ -27,7 +27,10 @@ module Api
         request_count = Kredis.counter("idempotency:#{idempotency_key}", expires_in: 24.hours).increment
 
         if request_count == 1
-          @message = @conversation.messages.create!(message_params)
+          @message = @conversation.messages.new(message_params)
+          @message.client_id = request.headers["Idempotency-Key"]
+
+          @message.save!
           AiChatJob.perform_later(@conversation.id)
           render json: @message, status: :created
         else
