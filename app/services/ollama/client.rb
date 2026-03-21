@@ -10,7 +10,8 @@ module Ollama
     def chat(messages)
       response = @conn.post("chat") do |req|
         req.body = {
-          model: "deepseek-coder-v2",
+          # model: "deepseek-coder-v2",
+          model: "qwen3-unsloth:latest",
           messages: messages,
           stream: false
         }
