@@ -31,6 +31,8 @@
 
 > **Oracle API** is a technical orchestrator that bridges user requests with local Large Language Models. Built on **Rails 8**, it utilizes a service-oriented architecture to manage AI queries via **Ollama**, ensuring a responsive UI through asynchronous job processing and real-time state synchronization.
 
+**🔗 Video Presentation:** [Oracle API (Ruby on Rails + Ollama)](https://www.youtube.com/watch?v=jIsWrKX0Jo4)
+
 **🔗 Frontend Repository:** [Oracle Chat (Next.js)](https://github.com/Nkaleth/oracle_front)
 
 ## 🛠 Built With <a name="built-with"></a>
