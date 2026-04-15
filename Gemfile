@@ -42,7 +42,7 @@ gem "kredis", "~> 1.8"
 
 gem "active_model_serializers", "~> 0.10.16"
 
-gem "pagy", "~> 43.4"
+gem "pagy", "~> 43.5"
 
 gem "rack-cors", "~> 1.1", ">= 1.1.1"
 
